@@ -1,5 +1,7 @@
 This document outlines the processes of building the OpenFUSIONToolkit (OFT) and its required libraries on Linux. This process should work for any modern linux distro such as Ubuntu, but if you run into issues or find improvements please report and/or contribute them.
 
+**Note:** In the steps below the placeholder path `/path/to/oft` is used. Be sure to replace this with the _actual_ path to the OFT git repository on your system when running commands.
+
 ## Prerequisites
 
 ### Utilities and system libraries
