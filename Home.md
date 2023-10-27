@@ -1,4 +1,6 @@
-Welcome to the OpenFUSIONToolkit wiki! This is a work in progress, please be patient and contribute if you can!
+**Welcome to the OpenFUSIONToolkit wiki!**
+
+This is a work in progress, please be patient and contribute if you can!
 
 ## Machine specific notes
 
