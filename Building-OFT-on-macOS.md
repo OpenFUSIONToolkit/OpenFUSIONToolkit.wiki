@@ -10,13 +10,13 @@ This document outlines the processes of building the OpenFUSIONToolkit (OFT) and
 
 macOS does not come with many of the common utilities available on linux that are required for building software. The first thing that is required are the command line build tools. If you are using [Homebrew](http://brew.sh/) (recommended) these will be installed during its installation process. With the command line tools installed the remaining utilities can be obtained from one of the MacOS UNIX-like package managers such as Homebrew. The following packages are required to build OFT and its required libraries using the script below.
 
-    ~$ brew install cmake git
+    brew install cmake git
 
 ### Compilers
 
 FORTRAN, C, and C++ compilers are also required to build OFT. This is most easily accomplished by installing the GCC compiler suite, which can be obtained through the Hombrew package `gcc`.
 
-    ~$ brew install gcc
+    brew install gcc
 
 The compilers may also be built manually. However, this process is much more complicated and time consuming.
 
@@ -24,11 +24,13 @@ The compilers may also be built manually. However, this process is much more com
 
 If you wish to use the Python interface (currently only available in the `tokamaker_dev` branch) you also need the `NumPy`, `Matplotlib`, `h5py`, and `triangle` Python packages. [Jupyter](https://jupyter.org/) is also recommended for interactive usage. The packages can be installed from any suitable Python package manager (eg. `pip` or [Anaconda](https://www.anaconda.com/)).
 
+**Note:** The `triangle` package cannot be installed by `conda` or `pip` on arm-based macs. Please see [[Building Triangle on arm‐based macs]] for more information.
+
 ## Building External libraries
 
 If you have followed the procedure above to install GCC (currently v13.x) using Homebrew and would like to build all libraries associated with OFT, the included python build script (`build_libs.py`) may be used. Please note that Python 3.x is required for this script. To build libraries, create a directory where you would like to build the external libraries and run the following command in that directory (note that `/path/to/oft` should be replaced with the actual path to OFT's directory). This build process may take a while to complete.
 
-    ~$ CC=gcc-13 CXX=g++-13 FC=gfortran-13 python /path/to/oft/src/utilities/build_libs.py --nthread=2
+    CC=gcc-13 CXX=g++-13 FC=gfortran-13 python /path/to/oft/src/utilities/build_libs.py --nthread=2
 
 **Suggested options for using TokaMaker**
 
@@ -44,15 +46,15 @@ If you have followed the procedure above to install GCC (currently v13.x) using 
 
 Following the build a CMAKE configuration script (`config_cmake.sh`) will be created containing the required library and compiler information. Copy this script to where you would like to build OFT (usually the base directory of the git repo). Edit the script as desired to set the install location (`CMAKE_INSTALL_PREFIX`), build type(`CMAKE_BUILD_TYPE=Debug` or `CMAKE_BUILD_TYPE=Release`), etc. Multiple copies can be setup with different settings as long as the build and install directories are different. Once ready, run the script to configure the OFT build
 
-    ~$ bash config_cmake.sh
+    bash config_cmake.sh
 
 Then enter the build directory and build OFT
 
-    ~$ make -j2
+    make -j2
 
 Then install OFT using
 
-    ~$ make install
+    make install
 
 **Useful CMAKE configure options:** ([Option1, Option2, ...] indicates available settings)
 
@@ -71,8 +73,8 @@ Following the library build above, an include file (`make_libs.mk`) will be crea
 
 Then you can build OFT using the following commands with `src` as the working directory.
 
-    ~$ make -j2 all
+    make -j2 all
 
 **Debug build**
 
-    ~$ make -j2 BUILD_TYPE=DEBUG all
+    make -j2 BUILD_TYPE=DEBUG all
