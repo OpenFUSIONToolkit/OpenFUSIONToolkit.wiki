@@ -2,3 +2,7 @@
 * [[Building OFT on Linux]]
 * [[Building OFT on MacOS]]
   * [[Building Triangle on arm‐based macs]]
+
+**Documentation**
+* [[Writing documentation for OFT|Writing documentation for OFT]]
+* [[Adding an example to OFT|Adding an example to OFT]]
