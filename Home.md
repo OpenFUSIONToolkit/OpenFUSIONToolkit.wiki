@@ -15,3 +15,7 @@ This is a work in progress, please be patient and contribute if you can!
 
 ## Documentation
 Full documentation is included in the binary packages at `/path/to/oft/doc/Documentation.html`. In the future this documentation will also be made available online.
+
+### Writing documentation
+ * [[Writing documentation for OFT|Writing documentation for OFT]]
+ * [[Adding an example to OFT|Adding an example to OFT]]
