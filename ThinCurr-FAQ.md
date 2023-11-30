@@ -1,0 +1,1 @@
+This page will be updated with answers to frequently asked questions related to ThinCurr.
