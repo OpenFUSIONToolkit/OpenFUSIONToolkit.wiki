@@ -31,7 +31,7 @@ _Note:_ `sudo` privileges are required.
 ### Build Script
 If you have an appropriate GCC suite available you may build all libraries associated with OFT using the included python build script (`build_libs.py`). To do this, create a directory where you would like to build the external libraries and run the following command in that directory.
 
-    ~$ python /path/to/oft/src/utilities/build_libs.py --nthread=2
+    ~$ python /path/to/oft/src/utilities/build_libs.py --nthread=2 --oft_build_python
 
 **Suggested options for using TokaMaker**
 
