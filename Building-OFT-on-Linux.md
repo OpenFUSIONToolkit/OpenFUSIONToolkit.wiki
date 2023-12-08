@@ -31,7 +31,7 @@ _Note:_ `sudo` privileges are required.
 ### Build Script
 If you have an appropriate GCC suite available you may build all libraries associated with OFT using the included python build script (`build_libs.py`). To do this, create a directory where you would like to build the external libraries and run the following command in that directory.
 
-    ~$ python /path/to/oft/src/utilities/build_libs.py --nthread=2 --oft_build_python
+    ~$ python /path/to/oft/src/utilities/build_libs.py --nthread=2
 
 **Suggested options for using TokaMaker**
 
@@ -39,7 +39,7 @@ If you have an appropriate GCC suite available you may build all libraries assoc
 
 **Suggested options for ThinCurr**
 
-    --nthread=2 --build_arpack=1 --oblas_threads
+    --nthread=2 --build_umfpack=1 --build_arpack=1 --oblas_threads
 
 **Note:** On some distributions new gcc compilers are installed with a suffix (ex. `gcc-13`). You may specify specific compilers to use through the environment variables `CC`, `CXX`, and `FC`. For example, to use the gcc compiler suite with a suffix of `-13` the following modified command can be used.
 
