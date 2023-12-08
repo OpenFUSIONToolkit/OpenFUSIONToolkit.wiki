@@ -30,7 +30,7 @@ If you wish to use the Python interface (currently only available in the `tokama
 
 If you have followed the procedure above to install GCC (currently v13.x) using Homebrew and would like to build all libraries associated with OFT, the included python build script (`build_libs.py`) may be used. Please note that Python 3.x is required for this script. To build libraries, create a directory where you would like to build the external libraries and run the following command in that directory (note that `/path/to/oft` should be replaced with the actual path to OFT's directory). This build process may take a while to complete.
 
-    CC=gcc-13 CXX=g++-13 FC=gfortran-13 python /path/to/oft/src/utilities/build_libs.py --nthread=2 --oft_build_python
+    CC=gcc-13 CXX=g++-13 FC=gfortran-13 python /path/to/oft/src/utilities/build_libs.py --nthread=2
 
 **Suggested options for using TokaMaker**
 
@@ -38,7 +38,7 @@ If you have followed the procedure above to install GCC (currently v13.x) using 
 
 **Suggested options for ThinCurr**
 
-    --nthread=2 --build_arpack=1 --oblas_threads
+    --nthread=2 --build_umfpack=1 --build_arpack=1 --oblas_threads
 
 ## Building OFT
 
