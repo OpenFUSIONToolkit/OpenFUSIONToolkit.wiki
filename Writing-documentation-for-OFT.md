@@ -1,4 +1,4 @@
-The Open FUSION Toolkit uses [Doxygen](http://www.stack.nl/~dimitri/doxygen/) to create structured and navigable documentation from the source code and structured comments. When adding new components or modifying existing elements the associated documentation should be updated to allow easy reference. For information on Doxygen specific commands which can be used to supplement documentation see the Doxygen [documentation](http://www.stack.nl/~dimitri/doxygen/manual/commands.html).
+The Open FUSION Toolkit uses [Doxygen](https://www.doxygen.nl/) to create structured and navigable documentation from the source code and structured comments. When adding new components or modifying existing elements the associated documentation should be updated to allow easy reference. For information on Doxygen specific commands which can be used to supplement documentation see the Doxygen [documentation](https://www.doxygen.nl/manual/commands.html).
 
 ## Building the documentation
 
