@@ -1,10 +1,24 @@
 The Open FUSION Toolkit uses [Doxygen](https://www.doxygen.nl/) to create structured and navigable documentation from the source code and structured comments. When adding new components or modifying existing elements the associated documentation should be updated to allow easy reference. For information on Doxygen specific commands which can be used to supplement documentation see the Doxygen [documentation](https://www.doxygen.nl/manual/commands.html).
 
 ## Building the documentation
+The recommended way to build the documentation locally is to create a "docs only" build by creating a suitable directory and running `cmake` with the options `-DOFT_BUILD_DOCS:BOOL=ON` and `-DOFT_DOCS_ONLY:BOOL=ON` and then running `make docs`. Once OFT is built, the documentation will be available at `doc/Documentation.html` in the build directory. For example
 
-Documentation can be built as part of the CMAKE build process by specifying `-DOFT_BUILD_DOCS:BOOL=TRUE` when calling CMAKE to configure OFT. This requires that Doxygen is installed and available in the users PATH. Additionally, to create all diagrams and other visuals in the documentation the `dot` command must also be available, which is provided in the [Graphviz](https://graphviz.org/) package. Both Doxygen and Graphviz can be installed using standard package managers (`apt`, `brew`, etc.).
+    mkdir build_docs
+    cd build_docs
+    cmake -DOFT_BUILD_DOCS:BOOL=ON -DOFT_DOCS_ONLY:BOOL=ON /path/to/oft/src
+    make docs
 
-Once OFT is built, the documentation will be available at `doc/Documentation.html` in the build or install directories.
+**Note:** There is no need to run `make install`. If you would like to "install" the documentation you should add a suitable path with `-DDCMAKE_INSTALL_PREFIX`.
+
+Building the documentation requires that Doxygen is installed and available in the users PATH. Additionally, to create diagrams and certain other visuals in the documentation the `dot` command must also be available, which is provided in the [Graphviz](https://graphviz.org/) package. Both Doxygen and Graphviz can be installed using standard package managers (`apt`, `brew`, etc.).
+
+**Doxygen+Graphviz installation with homebrew**
+
+    brew install doxygen graphviz
+
+**Doxygen+Graphviz installation with apt**
+
+    apt install doxygen graphviz
 
 ## In-source documentation format
 In-source documentation blocks allow automatic generation of documentation from the source code, while also providing information within the source itself for developers. This is done through the use of formatted comment blocks, as described below. Within a comment block a [sub-set of markdown syntax](https://www.doxygen.nl/manual/markdown.html) can be used (see link for more information). Additionally, [latex-based equations](https://www.doxygen.nl/manual/formulas.html) can also be added using the `\f$` or `@f$` tags for inline equations (see link for more information).
