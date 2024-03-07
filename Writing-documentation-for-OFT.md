@@ -40,7 +40,9 @@ REAL(r8), intent(out) :: field_integral !< Volume integral of in_field
 ```
 
 ### Documenting Python code
-In Python, OFT uses Doxygen comment blocks as part of docstrings for classes and functions, which are started with `'''!` to tell Doxygen to parse the docstring block. Function arguments must be documented using an `@param` command for each argument, as shown in the example below. For variables, documentation should be given before the variable is defined using a `##` to start the comment. Please note, that for classes where variables may be set in multiple places you should only do this once and in a place that is clear and easy to keep track of. A short example of how to document a class and subroutine using this approach is given below. For more examples, please view the OFT source code.
+In Python, OFT uses Doxygen comment blocks as part of docstrings for classes and functions, which are started with `r'''!` to tell Doxygen to parse the docstring block. Note that the `r'''` is required to avoid syntax warnings related to `\f$` and other Doxygen commands.
+
+Function arguments must be documented using an `@param` command for each argument, as shown in the example below. For variables, documentation should be given before the variable is defined using a `##` to start the comment. Please note, that for classes where variables may be set in multiple places you should only do this once and in a place that is clear and easy to keep track of. A short example of how to document a class and subroutine using this approach is given below. For more examples, please view the OFT source code.
 
 ```Python
 def example_class():
@@ -49,7 +51,7 @@ def example_class():
         self.mesh = mesh
 
 def project_and_integrate(in_field,projected_field,field_integral):
-    '''! Project a scalar field onto a finite element basis and compute its integral
+    r'''! Project a scalar field onto a finite element basis and compute its integral
 
         For a given basis set \f$ \phi \f$, the j-th value of the projected field is
         \f$ \int \phi_j f dV \f$.
@@ -78,6 +80,24 @@ The following examples illustrate usage of MUG to run time-dependent Hall-MHD si
  - \subpage doc_mug_ex1
  - \subpage doc_mug_ex2
 ```
+
+### Jupyter Example notebooks
+To create a Jupyter example, place it in the appropriate folder and add a Markdown block at the top of the file with the following syntax.
+
+```Markdown
+Example XX: This is the title of the example     {#doc_my_example}
+================
+```
+
+In Markdown blocks lines beginning with `**Note:**` and `**Warning:**` will also be converted to `\note` and `\warn` blocks to be highlighted specifically in the Doxygen-generated documentation.
+
+```Markdown
+**Note:** This is a note.
+
+**Warning:*** This is a warning!
+```
+
+
 
 ## Doxygen Commands
 
