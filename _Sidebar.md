@@ -2,6 +2,7 @@
 * [[Building OFT on Linux]]
 * [[Building OFT on MacOS]]
   * [[Building Triangle on arm‐based macs]]
+* [[Building OFT on Windows]]
 
 **Documentation**
 * [[Writing documentation for OFT|Writing documentation for OFT]]
