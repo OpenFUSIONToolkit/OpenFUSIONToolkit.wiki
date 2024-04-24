@@ -16,14 +16,14 @@ This is a work in progress, please be patient and contribute if you can!
 
 * [[Building OFT on Linux|Building OFT on Linux]]
 
-**Windows**
-
-* [[Building OFT on Windows|Building OFT on Windows]]
-
 **macOS**
 
 * [[Building OFT on MacOS|Building OFT on MacOS]]
   * [[Building Triangle on arm‐based macs]]
+
+**Windows**
+
+* [[Building OFT on Windows|Building OFT on Windows]]
 
 ## Documentation
 Full documentation is included in the binary packages at `/path/to/oft/doc/Documentation.html`. In the future this documentation will also be made available online.
