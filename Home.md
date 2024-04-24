@@ -16,6 +16,10 @@ This is a work in progress, please be patient and contribute if you can!
 
 * [[Building OFT on Linux|Building OFT on Linux]]
 
+**Windows**
+
+* [[Building OFT on Windows|Building OFT on Windows]]
+
 **macOS**
 
 * [[Building OFT on MacOS|Building OFT on MacOS]]
