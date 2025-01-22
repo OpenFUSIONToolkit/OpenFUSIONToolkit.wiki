@@ -40,6 +40,18 @@ If you have followed the procedure above to install GCC (currently v13.x) using 
 
     --nthread=2 --build_umfpack=1 --build_arpack=1 --oblas_threads
 
+### Possible issues
+
+There are a variety of issues that exist with various combinations of macOS SDKs, homebrew compilers, and other installed packages. At the moment the most recent gcc compilers (14.x) and SDK (15.2+) _should_ work out of the box. However, a list of known issues with earlier versions and certain caveats exist is given below:
+
+* **Deactivate all conda environments:** If you are using anaconda, disable all environments (`conda deactivate`) when building external libraries and OFT itself (see below). You should still be able to run OFT from anaconda's python, however conda environments often break paths used when building various external libraries and for configuration checks when building OFT.
+
+* **Update your GCC to the newest version:** GCC includes patches to handle platform-specific quirks in SDKs and other items. When new SDKs are released new quirks can appear that need to be corrected. Ensure you have the newest version of the homebrew `gcc` package and even if you do reinstall just to be safe (`brew reinstall gcc`).
+
+* **Specify the SDK path manually:** If a new SDK was recently released it is possible the step above will not fix things. In this case you can manually specify a previous installed version of the SDK using one of two methods:
+  * If you are using the Xcode command line tools (most people), the version can be specified using the `--macos_sdk_path` arguments to `build_libs.py`. Installed SDKs are located in the `/Library/Developer/CommandLineTools/SDKs` directory.
+  * If you have Xcode installed, the version you use can be selected using `xcode-select -s /Applications/Xcode_XX.Y.app/Contents/Developer`, where `XX.Y` is the Xcode version you want to use (note the Xcode and SDK versions are _not_ the same).
+
 ## Building OFT
 
 ### Using CMAKE (preferred)
