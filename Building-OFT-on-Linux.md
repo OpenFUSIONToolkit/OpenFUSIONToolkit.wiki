@@ -22,7 +22,7 @@ If you wish to use the Python interface (eg. TokaMaker) you also need the `NumPy
 
 _Note:_ `sudo` privileges are required.
 
-**Ubuntu 20.04** (gcc 9.x)
+**Ubuntu 24.04** (gcc 14.x)
 
     ~$ apt install cmake git zlib1g-dev m4 gcc g++ gfortran python
 
@@ -41,14 +41,12 @@ If you have an appropriate GCC suite available you may build all libraries assoc
 
 **Note:** On some distributions new gcc compilers are installed with a suffix (ex. `gcc-13`). You may specify specific compilers to use through the environment variables `CC`, `CXX`, and `FC`. For example, to use the gcc compiler suite with a suffix of `-13` the following modified command can be used.
 
-    ~$ CC=gcc-13 CXX=g++-13 FC=gfortran-13 python /path/to/oft/src/utilities/build_libs.py
+    ~$ CC=gcc-14 CXX=g++-13 FC=gfortran-13 python /path/to/oft/src/utilities/build_libs.py
 
 ### Using Intel oneAPI/MKL
-If Intel oneAPI 2023 is available, then the following configuration is recommended to use the Intel compilers and MKL library for BLAS/LAPACK. Note that the following command assumes that environment variables and paths are set as through oneAPI's module files or environment setup scripts.
+If Intel oneAPI 2025+ is available, then the following configuration is recommended to use the Intel compilers and MKL library for BLAS/LAPACK. Note that the following command assumes that environment variables and paths are set as through oneAPI's module files or environment setup scripts.
 
-    ~$ CC=icx CXX=icx FC=ifort python /path/to/oft/src/utilities/build_libs.py --nthread=2 --build_arpack=1 --use_mkl --mkl_root=$MKLROOT
-
-**Note:** Only Intel oneAPI 2023 is explicitly supported at the moment. Previous releases may work, but future releases likely will not work until support for Intel's new `ifx` Fortran compiler is completed.
+    ~$ CC=icx CXX=icx FC=ifx python /path/to/oft/src/utilities/build_libs.py --nthread=2 --build_arpack=1 --use_mkl --mkl_root=$MKLROOT
 
 ## Building OFT
 
