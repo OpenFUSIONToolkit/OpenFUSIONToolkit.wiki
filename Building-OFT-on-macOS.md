@@ -1,6 +1,6 @@
 This document outlines the processes of building the OpenFUSIONToolkit (OFT) and its required libraries on macOS. This process should work for any mac sold in the last few years.
 
-**Note:** Newer macs with the M1/M2 chips _should_ work with the same build process as below, but this support is somewhat new so please report any issues.
+**Note:** Newer macs with the MX chips _should_ work with the same build process as below, but this support is somewhat new so please report any issues.
 
 **Note:** In the steps below the placeholder path `/path/to/oft` is used. Be sure to replace this with the _actual_ path to the OFT git repository on your system when running commands.
 
@@ -14,7 +14,7 @@ macOS does not come with many of the common utilities available on linux that ar
 
 ### Compilers
 
-FORTRAN, C, and C++ compilers are also required to build OFT. This is most easily accomplished by installing the GCC compiler suite, which can be obtained through the Hombrew package `gcc`.
+Fortran, C, and C++ compilers are also required to build OFT. This is most easily accomplished by installing the GCC compiler suite, which can be obtained through the Hombrew package `gcc`.
 
     brew install gcc
 
@@ -22,15 +22,13 @@ The compilers may also be built manually. However, this process is much more com
 
 ### Python libraries
 
-If you wish to use the Python interface (currently only available in the `tokamaker_dev` branch) you also need the `NumPy`, `Matplotlib`, `h5py`, and `triangle` Python packages. [Jupyter](https://jupyter.org/) is also recommended for interactive usage. The packages can be installed from any suitable Python package manager (eg. `pip` or [Anaconda](https://www.anaconda.com/)).
-
-**Note:** The `triangle` package cannot be installed by `conda` or `pip` on arm-based macs. Please see [[Building Triangle on arm‐based macs]] for more information.
+If you wish to use the Python interface (currently only available in the `tokamaker_dev` branch) you also need the `NumPy`, `Matplotlib`, and `h5py` Python packages. [Jupyter](https://jupyter.org/) is also recommended for interactive usage. The packages can be installed from any suitable Python package manager (eg. `pip` or [Anaconda](https://www.anaconda.com/)).
 
 ## Building External libraries
 
-If you have followed the procedure above to install GCC (currently v13.x) using Homebrew and would like to build all libraries associated with OFT, the included python build script (`build_libs.py`) may be used. Please note that Python 3.x is required for this script. To build libraries, create a directory where you would like to build the external libraries and run the following command in that directory (note that `/path/to/oft` should be replaced with the actual path to OFT's directory). This build process may take a while to complete.
+If you have followed the procedure above to install GCC (currently v15.x) using Homebrew and would like to build all libraries associated with OFT, the included python build script (`build_libs.py`) may be used. Please note that Python 3.x is required for this script. To build libraries, create a directory where you would like to build the external libraries and run the following command in that directory (note that `/path/to/oft` should be replaced with the actual path to OFT's directory). This build process may take a while to complete.
 
-    CC=gcc-13 CXX=g++-13 FC=gfortran-13 python /path/to/oft/src/utilities/build_libs.py --nthread=2
+    CC=gcc-15 CXX=g++-15 FC=gfortran-15 python /path/to/oft/src/utilities/build_libs.py --nthread=2
 
 **Suggested options for using TokaMaker**
 
@@ -42,7 +40,7 @@ If you have followed the procedure above to install GCC (currently v13.x) using 
 
 ### Possible issues
 
-There are a variety of issues that exist with various combinations of macOS SDKs, homebrew compilers, and other installed packages. At the moment the most recent gcc compilers (14.x) and SDK (15.2+) _should_ work out of the box. However, a list of known issues with earlier versions and certain caveats exist is given below:
+There are a variety of issues that exist with various combinations of macOS SDKs, homebrew compilers, and other installed packages. At the moment the most recent gcc compilers (15.x) and SDK (26.2+) _should_ work out of the box. However, a list of known issues with earlier versions and certain caveats exist is given below:
 
 * **Deactivate all conda environments:** If you are using anaconda, disable all environments (`conda deactivate`) when building external libraries and OFT itself (see below). You should still be able to run OFT from anaconda's python, however conda environments often break paths used when building various external libraries and for configuration checks when building OFT.
 
@@ -54,39 +52,28 @@ There are a variety of issues that exist with various combinations of macOS SDKs
 
 ## Building OFT
 
-### Using CMAKE (preferred)
+Following the build a CMAKE configuration script (`config_cmake.sh`) will be created containing the required library and compiler information. Copy this script to where you would like to build OFT (eg. the base directory of the git repo). Usually, edits to this script are not required, but can be made if necessary. By default the script creates build and install sub-directories in the directory where it is run, with the build type (eg. `build_release`/`install_release`). Multiple copies can be setup with different settings as long as the build and install directories are different. Once ready, run the script to configure the OFT build
 
-Following the build a CMAKE configuration script (`config_cmake.sh`) will be created containing the required library and compiler information. Copy this script to where you would like to build OFT (usually the base directory of the git repo). Edit the script as desired to set the install location (`CMAKE_INSTALL_PREFIX`), build type(`CMAKE_BUILD_TYPE=Debug` or `CMAKE_BUILD_TYPE=Release`), etc. Multiple copies can be setup with different settings as long as the build and install directories are different. Once ready, run the script to configure the OFT build
-
-    bash config_cmake.sh
+    ~$ bash config_cmake.sh
 
 Then enter the build directory and build OFT
 
-    make -j2
+    ~$ make -j2
 
 Then install OFT using
 
-    make install
+    ~$ make install
 
 **Useful CMAKE configure options:** ([Option1, Option2, ...] indicates available settings)
 
-    -DCMAKE_INSTALL_PREFIX:PATH=mypath   # Path to install directory
     -DCMAKE_BUILD_TYPE=Release           # Build type ("Debug" or "Release")
+    -DCMAKE_INSTALL_PREFIX:PATH=mypath   # Path to install directory
     -DOFT_USE_OpenMP:BOOL=TRUE           # Use OpenMP parallelization? ("TRUE" or "FALSE")
+    -DOFT_USE_MPI:BOOL=TRUE              # Use MPI parallelization? ("TRUE" or "FALSE")
     -DOFT_BUILD_TESTS:BOOL=FALSE         # Build CI tests? ("TRUE" or "FALSE")
     -DOFT_BUILD_EXAMPLES:BOOL=FALSE      # Build examples? ("TRUE" or "FALSE")
     -DOFT_BUILD_PYTHON:BOOL=FALSE        # Build python interface? ("TRUE" or "FALSE")
+    -DOFT_COVERAGE:BOOL=FALSE            # Build with coverage information? ("TRUE" or "FALSE")
     -DOFT_BUILD_DOCS:BOOL=FALSE          # Build documentation (requires Doxygen)? ("TRUE" or "FALSE")
     -DOFT_PACKAGE_BUILD:BOOL=FALSE       # Build for binary packaging? ("TRUE" or "FALSE")
-
-### Use Makefiles (weakly-supported legacy approach)
-
-Following the library build above, an include file (`make_libs.mk`) will be created containing the required library and compiler information. To build OFT using makefiles, first copy this file into the OFT `src` directory.
-
-Then you can build OFT using the following commands with `src` as the working directory.
-
-    make -j2 all
-
-**Debug build**
-
-    make -j2 BUILD_TYPE=DEBUG all
+    -DOFT_PACKAGE_NIGHTLY:BOOL=TRUE      # Package build using git commit instead of version? ("TRUE" or "FALSE")
