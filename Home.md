@@ -19,7 +19,6 @@ This is a work in progress, please be patient and contribute if you can!
 **macOS**
 
 * [[Building OFT on MacOS|Building OFT on MacOS]]
-  * [[Building Triangle on arm‐based macs]]
 
 **Windows**
 
