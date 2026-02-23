@@ -16,7 +16,7 @@ Fortran, C, and C++ compilers are also required to build OFT. This is most easil
 
 ### Python libraries
 
-If you wish to use the Python interface (eg. TokaMaker) you also need the `NumPy`, `Matplotlib`, `h5py`, and `triangle` Python packages. [Jupyter](https://jupyter.org/) is also recommended for interactive usage. The packages can be installed from any suitable Python package manager (eg. `pip` or [Anaconda](https://www.anaconda.com/)).
+If you wish to use the Python interface (eg. TokaMaker) you also need the `NumPy`, `Matplotlib`, and `h5py` Python packages. [Jupyter](https://jupyter.org/) is also recommended for interactive usage. The packages can be installed from any suitable Python package manager (eg. `pip` or [Anaconda](https://www.anaconda.com/)).
 
 ### Install commands for common distros
 
