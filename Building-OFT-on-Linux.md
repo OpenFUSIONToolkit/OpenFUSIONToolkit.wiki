@@ -29,7 +29,9 @@ _Note:_ `sudo` privileges are required.
 ## Building External libraries
 If you have an appropriate GCC suite available you may build all libraries associated with OFT using the included python build script (`build_libs.py`). To do this, create a directory where you would like to build the external libraries and run the following command in that directory.
 
-    ~$ python /path/to/oft/src/utilities/build_libs.py --nthread=2
+    ~$ python /path/to/oft/src/utilities/build_libs.py --nthread=2 --build_umfpack=1 --build_arpack=1
+
+**Note:** An sparse LU solver is required for many packages (eg. TokaMaker, ThinCurr, etc.), so ensure you use one of `--build_umfpack=1`, `--build_superlu=1`, or use Intel MKL, which provides the PARDISO LU solver. Additionally, ARPACK (`--build_arpack=1`) is also recommended as it is required for complete functionality of most packages.
 
 **Suggested options for using TokaMaker**
 
